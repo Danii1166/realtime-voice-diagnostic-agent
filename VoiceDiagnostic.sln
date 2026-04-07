@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{F0DF6823-A6A4-4CE5-9102-971388B63387}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoiceDiagnostic.Domain", "src\VoiceDiagnostic.Domain\VoiceDiagnostic.Domain.csproj", "{02C9E9ED-C9AB-4310-8D84-5E84A106FBFB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoiceDiagnostic.Application", "src\VoiceDiagnostic.Application\VoiceDiagnostic.Application.csproj", "{7A8FFD2A-3602-4020-835A-C3BA24AA0D4B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoiceDiagnostic.Infrastructure", "src\VoiceDiagnostic.Infrastructure\VoiceDiagnostic.Infrastructure.csproj", "{AF180151-B70F-4BD2-A9CF-DC8773E57DEA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoiceDiagnostic.Api", "src\VoiceDiagnostic.Api\VoiceDiagnostic.Api.csproj", "{7B3B4CBE-D522-4A25-8861-EAF514EFCAD9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{66F1CCED-EAFA-40BE-8903-A2B5F6FFE910}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VoiceDiagnostic.UnitTests", "tests\VoiceDiagnostic.UnitTests\VoiceDiagnostic.UnitTests.csproj", "{6B21E1F9-0078-48AB-B21A-2340788BA3BF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{02C9E9ED-C9AB-4310-8D84-5E84A106FBFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02C9E9ED-C9AB-4310-8D84-5E84A106FBFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02C9E9ED-C9AB-4310-8D84-5E84A106FBFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02C9E9ED-C9AB-4310-8D84-5E84A106FBFB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A8FFD2A-3602-4020-835A-C3BA24AA0D4B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A8FFD2A-3602-4020-835A-C3BA24AA0D4B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A8FFD2A-3602-4020-835A-C3BA24AA0D4B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A8FFD2A-3602-4020-835A-C3BA24AA0D4B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF180151-B70F-4BD2-A9CF-DC8773E57DEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF180151-B70F-4BD2-A9CF-DC8773E57DEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF180151-B70F-4BD2-A9CF-DC8773E57DEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF180151-B70F-4BD2-A9CF-DC8773E57DEA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B3B4CBE-D522-4A25-8861-EAF514EFCAD9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B3B4CBE-D522-4A25-8861-EAF514EFCAD9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B3B4CBE-D522-4A25-8861-EAF514EFCAD9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B3B4CBE-D522-4A25-8861-EAF514EFCAD9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B21E1F9-0078-48AB-B21A-2340788BA3BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B21E1F9-0078-48AB-B21A-2340788BA3BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B21E1F9-0078-48AB-B21A-2340788BA3BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B21E1F9-0078-48AB-B21A-2340788BA3BF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{02C9E9ED-C9AB-4310-8D84-5E84A106FBFB} = {F0DF6823-A6A4-4CE5-9102-971388B63387}
+		{7A8FFD2A-3602-4020-835A-C3BA24AA0D4B} = {F0DF6823-A6A4-4CE5-9102-971388B63387}
+		{AF180151-B70F-4BD2-A9CF-DC8773E57DEA} = {F0DF6823-A6A4-4CE5-9102-971388B63387}
+		{7B3B4CBE-D522-4A25-8861-EAF514EFCAD9} = {F0DF6823-A6A4-4CE5-9102-971388B63387}
+		{6B21E1F9-0078-48AB-B21A-2340788BA3BF} = {66F1CCED-EAFA-40BE-8903-A2B5F6FFE910}
+	EndGlobalSection
+EndGlobal
