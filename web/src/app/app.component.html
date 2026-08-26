@@ -1,0 +1,27 @@
+<div class="shell">
+  <header class="hero">
+    <div class="hero__copy">
+      <p class="brand">Voice Diagnostic</p>
+      <h1>Realtime appliance triage bridge</h1>
+      <p class="lede">
+        Live call console for appliance triage—hypotheses, tool traces, technician booking, and photo inspection.
+      </p>
+    </div>
+    <div class="hero__meta" aria-live="polite">
+      @if (state.error()) {
+        <p class="error">{{ state.error() }}</p>
+      } @else {
+        <p>VoiceDiagnostic API</p>
+      }
+    </div>
+  </header>
+
+  <main class="layout">
+    <app-call-console class="span-main" />
+    <aside class="sidebar">
+      <app-hypothesis-panel />
+      <app-schedule-booking />
+      <app-photo-inspection />
+    </aside>
+  </main>
+</div>
