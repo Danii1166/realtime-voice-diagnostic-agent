@@ -1,0 +1,74 @@
+<section class="panel call-console" aria-labelledby="call-console-title">
+  <header class="panel__header">
+    <div>
+      <h2 id="call-console-title">Call console</h2>
+    </div>
+    <div class="status-stack">
+      <span class="chip" [class.chip--live]="state.hubState() === 'connected'">
+        Hub {{ state.hubState() }}
+      </span>
+      @if (state.session(); as session) {
+        <span class="chip chip--amber">{{ stateLabel(session.state) }}</span>
+      }
+    </div>
+  </header>
+
+  <div class="setup-grid">
+    <label>
+      Caller
+      <input [(ngModel)]="callerLabel" name="callerLabel" autocomplete="name" />
+    </label>
+    <label>
+      Appliance
+      <select [(ngModel)]="applianceHint" name="applianceHint">
+        @for (item of appliances; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </label>
+    <button type="button" class="btn btn--primary" (click)="startCall()" [disabled]="state.busy()">
+      Start call
+    </button>
+  </div>
+
+  <div class="transcript" role="log" aria-live="polite">
+    @if (!state.session()) {
+      <p class="empty">Start a call to open the live turn stream.</p>
+    } @else {
+      @for (turn of state.session()!.turns; track turn.id) {
+        <article class="turn" [class.turn--agent]="turn.speaker === 'agent'" [class.turn--caller]="turn.speaker === 'caller'">
+          <header>
+            <strong>{{ turn.speaker }}</strong>
+            <time>{{ turn.timestamp | date: 'shortTime' }}</time>
+          </header>
+          <p>{{ turn.text }}</p>
+        </article>
+      }
+    }
+  </div>
+
+  <div class="composer">
+    <label class="sr-only" for="utterance">Caller utterance</label>
+    <textarea
+      id="utterance"
+      rows="3"
+      [(ngModel)]="utterance"
+      name="utterance"
+      placeholder="Describe the symptom or confirm a fix…"
+      [disabled]="!state.session() || state.busy()"
+      (keydown.control.enter)="send()"
+    ></textarea>
+    <div class="composer__actions">
+      <div class="samples">
+        @for (sample of samples(); track sample) {
+          <button type="button" class="ghost" (click)="useSample(sample)" [disabled]="!state.session()">
+            {{ sample }}
+          </button>
+        }
+      </div>
+      <button type="button" class="btn btn--primary" (click)="send()" [disabled]="!state.session() || state.busy() || !utterance.trim()">
+        Send turn
+      </button>
+    </div>
+  </div>
+</section>
