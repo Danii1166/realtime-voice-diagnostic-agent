@@ -1,0 +1,33 @@
+<section class="panel schedule-booking" aria-labelledby="schedule-title">
+  <header class="panel__header">
+    <div>
+      <p class="eyebrow">Scheduling</p>
+      <h2 id="schedule-title">Schedule booking</h2>
+    </div>
+    <button type="button" class="ghost" (click)="state.refreshSlots()" [disabled]="state.busy()">
+      Refresh slots
+    </button>
+  </header>
+
+  @if (!state.session()) {
+    <p class="empty">Open a call session before booking a technician.</p>
+  } @else if (state.session()?.bookedAppointmentId) {
+    <p class="booked">Appointment reserved. Session escalated for on-site follow-up.</p>
+  } @else if (!state.slots().length) {
+    <p class="empty">No open windows. Refresh after the API starts.</p>
+  } @else {
+    <ul>
+      @for (slot of state.slots(); track slot.id) {
+        <li>
+          <div>
+            <strong>{{ slot.technicianName }}</strong>
+            <span>{{ slot.startUtc | date: 'MMM d, h:mm a' }} · {{ slot.region }}</span>
+          </div>
+          <button type="button" class="btn btn--primary" (click)="book(slot.id)" [disabled]="state.busy()">
+            Book
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>

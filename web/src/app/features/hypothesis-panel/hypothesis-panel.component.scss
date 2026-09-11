@@ -1,0 +1,83 @@
+.hypothesis-panel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.hero-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(196, 124, 32, 0.18), rgba(255, 248, 240, 0.8));
+  border: 1px solid rgba(196, 124, 32, 0.28);
+  animation: rise 360ms ease both;
+}
+
+.hero-metric span {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.hero-metric strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--amber-deep);
+}
+
+.summary {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.intent,
+.flag {
+  margin: 0;
+  color: var(--amber-deep);
+  font-size: 0.92rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.tools {
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line);
+}
+
+.tools h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+}
+
+.tools ul {
+  list-style: none;
+  padding: 0;
+}
+
+.tools li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(61, 52, 43, 0.08);
+  font-size: 0.9rem;
+}
+
+.tools strong {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.empty {
+  color: var(--muted);
+}

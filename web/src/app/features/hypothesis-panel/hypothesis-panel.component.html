@@ -1,0 +1,41 @@
+<section class="panel hypothesis-panel" aria-labelledby="hypothesis-title">
+  <header class="panel__header">
+    <div>
+      <p class="eyebrow">Diagnosis</p>
+      <h2 id="hypothesis-title">Hypothesis</h2>
+    </div>
+  </header>
+
+  @if (state.latestHypothesis(); as hypothesis) {
+    <div class="hero-metric">
+      <span>{{ hypothesis.appliance }}</span>
+      <strong>{{ (hypothesis.confidence * 100) | number: '1.0-0' }}%</strong>
+    </div>
+    <p class="summary">{{ hypothesis.summary }}</p>
+    <p class="intent">Intent · {{ hypothesis.intent }}</p>
+    <ul>
+      @for (step of hypothesis.recommendedSteps; track step) {
+        <li>{{ step }}</li>
+      }
+    </ul>
+    @if (hypothesis.requiresTechnician) {
+      <p class="flag">Technician path recommended</p>
+    }
+  } @else {
+    <p class="empty">Hypotheses appear after the first diagnostic turn.</p>
+  }
+
+  @if (state.session()?.toolInvocations?.length) {
+    <div class="tools">
+      <h3>Tool trace</h3>
+      <ul>
+        @for (tool of state.session()!.toolInvocations; track tool.id) {
+          <li>
+            <strong>{{ tool.toolName }}</strong>
+            <span>{{ tool.outputSummary || tool.inputSummary }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</section>
