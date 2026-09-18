@@ -1,0 +1,38 @@
+<section class="panel photo-inspection" aria-labelledby="photo-title">
+  <header class="panel__header">
+    <div>
+      <p class="eyebrow">Vision</p>
+      <h2 id="photo-title">Photo inspection</h2>
+    </div>
+  </header>
+
+  <label class="uploader">
+    <input type="file" accept="image/*" (change)="onFileSelected($event)" [disabled]="!state.session() || state.busy()" />
+    <span>Choose an appliance photo</span>
+  </label>
+
+  @if (preview(); as image) {
+    <div class="preview-wrap">
+      <img [src]="image" alt="Selected appliance photo preview" />
+      <button type="button" class="btn btn--primary" (click)="analyze()" [disabled]="!state.session() || state.busy()">
+        Run inspection
+      </button>
+    </div>
+  }
+
+  @if (state.photoResult(); as result) {
+    <div class="result">
+      <p>{{ result.summary }}</p>
+      <ul>
+        @for (item of result.observations; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+      <p class="confidence">Confidence {{ (result.confidence * 100) | number: '1.0-0' }}%</p>
+    </div>
+  } @else if (state.session()?.photoAnalysisSummary) {
+    <p class="result">{{ state.session()!.photoAnalysisSummary }}</p>
+  } @else {
+    <p class="empty">Attach a photo to run vision inspection on the appliance.</p>
+  }
+</section>
