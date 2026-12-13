@@ -1,0 +1,16 @@
+@VoiceDiagnostic.Api_HostAddress = http://localhost:5090
+
+### Health
+GET {{VoiceDiagnostic.Api_HostAddress}}/health
+
+### Start session
+POST {{VoiceDiagnostic.Api_HostAddress}}/api/sessions
+Content-Type: application/json
+
+{
+  "callerLabel": "Alex",
+  "applianceHint": "washer"
+}
+
+### Available slots
+GET {{VoiceDiagnostic.Api_HostAddress}}/api/appointments/slots
